@@ -305,8 +305,8 @@ const sw: Record<string, string> = {
   'Create account': 'Fungua akaunti',
   'Creating your account…': 'Inafungua akaunti yako…',
   'I already have an account': 'Tayari nina akaunti',
-  'We’ll email you a code to confirm your address. Your details are used only for your BTG Ministry account.':
-    'Tutakutumia msimbo kwa barua pepe kuthibitisha anwani yako. Taarifa zako zinatumika kwa akaunti yako ya BTG Ministry pekee.',
+  'We’ll email you a code to confirm your address. Your details are used only for your Ascende account.':
+    'Tutakutumia msimbo kwa barua pepe kuthibitisha anwani yako. Taarifa zako zinatumika kwa akaunti yako ya Ascende pekee.',
   'Check your email.': 'Angalia barua pepe yako.',
   'We sent a 6-digit code to {email}. Enter it below to confirm your account.':
     'Tumetuma msimbo wa tarakimu 6 kwa {email}. Uweke hapa chini kuthibitisha akaunti yako.',
@@ -378,14 +378,14 @@ const sw: Record<string, string> = {
   'The day before and when it’s about to start': 'Siku moja kabla na linapokaribia kuanza',
   Announcements: 'Matangazo',
   'News from the ministry': 'Habari kutoka kwa huduma',
-  'Notifications are available in the BTG Ministry phone app.': 'Arifa zinapatikana kwenye programu ya simu ya BTG Ministry.',
+  'Notifications are available in the Ascende phone app.': 'Arifa zinapatikana kwenye programu ya simu ya Ascende.',
   'Notifications need a real phone, not a simulator.': 'Arifa zinahitaji simu halisi, si kiigaji.',
-  'Notifications work in the installed BTG Ministry app, not in Expo Go.': 'Arifa zinafanya kazi kwenye programu ya BTG Ministry iliyosakinishwa, si kwenye Expo Go.',
+  'Notifications work in the installed Ascende app, not in Expo Go.': 'Arifa zinafanya kazi kwenye programu ya Ascende iliyosakinishwa, si kwenye Expo Go.',
   'Notifications switch on once the app is built for the app stores.': 'Arifa zitawashwa programu itakapojengwa kwa ajili ya maduka ya programu.',
-  'Notifications are turned off for BTG Ministry. Turn them on in your phone’s Settings, then try again.':
-    'Arifa za BTG Ministry zimezimwa. Ziwashe kwenye Mipangilio ya simu yako, kisha ujaribu tena.',
-  'Notifications are turned off for BTG Ministry. Turn them on in your phone’s Settings.':
-    'Arifa za BTG Ministry zimezimwa. Ziwashe kwenye Mipangilio ya simu yako.',
+  'Notifications are turned off for Ascende. Turn them on in your phone’s Settings, then try again.':
+    'Arifa za Ascende zimezimwa. Ziwashe kwenye Mipangilio ya simu yako, kisha ujaribu tena.',
+  'Notifications are turned off for Ascende. Turn them on in your phone’s Settings.':
+    'Arifa za Ascende zimezimwa. Ziwashe kwenye Mipangilio ya simu yako.',
   'Couldn’t turn on notifications. Check your connection and try again.': 'Imeshindikana kuwasha arifa. Angalia muunganisho wako ujaribu tena.',
   'Data saver': 'Kuokoa data',
   'Use less mobile data': 'Tumia data kidogo',
@@ -401,7 +401,7 @@ const sw: Record<string, string> = {
   '{n}-day reading streak · best {best}': 'Mfululizo wa siku {n} · rekodi {best}',
   About: 'Kuhusu',
   'Give to the ministry': 'Toa kwa huduma',
-  'BTG Ministry app · version {version}': 'Programu ya BTG Ministry · toleo {version}',
+  'Ascende · version {version}': 'Ascende · toleo {version}',
   'Delete account': 'Futa akaunti',
   'Delete my account': 'Futa akaunti yangu',
   'Delete your account?': 'Ufute akaunti yako?',

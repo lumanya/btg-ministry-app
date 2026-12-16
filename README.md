@@ -1,4 +1,4 @@
-# BTG Ministry App
+# Ascende — the BTG Ministry app
 
 The mobile app for **Building the Temple of God Ministry**: sermons, livestream, podcast and the daily devotional, for Android and iPhone from one codebase.
 

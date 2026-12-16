@@ -79,10 +79,10 @@ function projectId(): string | undefined {
 
 /** Why push can't work here, or null when it can. */
 function pushUnsupported(): string | null {
-  if (Platform.OS === 'web') return t('Notifications are available in the BTG Ministry phone app.');
+  if (Platform.OS === 'web') return t('Notifications are available in the Ascende phone app.');
   if (!Device.isDevice) return t('Notifications need a real phone, not a simulator.');
   if (Constants.executionEnvironment === 'storeClient' && Platform.OS === 'android')
-    return t('Notifications work in the installed BTG Ministry app, not in Expo Go.');
+    return t('Notifications work in the installed Ascende app, not in Expo Go.');
   if (!projectId()) return t('Notifications switch on once the app is built for the app stores.');
   return null;
 }
@@ -90,7 +90,7 @@ function pushUnsupported(): string | null {
 async function ensurePermission(): Promise<boolean> {
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync('default', {
-      name: 'BTG Ministry',
+      name: 'Ascende',
       // eslint-disable-next-line import/namespace -- exported by expo-notifications; the lint resolver misses it
       importance: Notifications.AndroidImportance.HIGH,
       lightColor: '#8B5A2B',
@@ -162,7 +162,7 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
     setBusy(true);
     try {
       if (!(await ensurePermission())) {
-        return { ok: false, error: t('Notifications are turned off for BTG Ministry. Turn them on in your phone’s Settings, then try again.') };
+        return { ok: false, error: t('Notifications are turned off for Ascende. Turn them on in your phone’s Settings, then try again.') };
       }
       const { data: token } = await Notifications.getExpoPushTokenAsync({ projectId: projectId() });
       const topics = data.topics.length ? data.topics : ALL;
@@ -197,7 +197,7 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
     async (event: MinistryEvent): Promise<Result> => {
       if (Platform.OS === 'web') return { ok: false, error: t('Reminders are available in the phone app.') };
       if (!(await ensurePermission())) {
-        return { ok: false, error: t('Notifications are turned off for BTG Ministry. Turn them on in your phone’s Settings.') };
+        return { ok: false, error: t('Notifications are turned off for Ascende. Turn them on in your phone’s Settings.') };
       }
       const start = Date.parse(event.startsAt);
       const moments = [

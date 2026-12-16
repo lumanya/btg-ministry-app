@@ -277,7 +277,7 @@ export default function Profile() {
           <SectionHeader small title={t('About')} />
           <Row icon="globe" label="btgministry.org" onPress={() => WebBrowser.openBrowserAsync(links.website)} />
           <Row icon="heart" label={t('Give to the ministry')} onPress={() => router.push('/give')} />
-          <Text style={[styles.meta, { paddingTop: 10 }]}>{t('BTG Ministry app · version {version}', { version: Constants.expoConfig?.version ?? '1.0.0' })}</Text>
+          <Text style={[styles.meta, { paddingTop: 10 }]}>{t('Ascende · version {version}', { version: Constants.expoConfig?.version ?? '1.0.0' })}</Text>
         </View>
 
         {/* Delete account: required by the App Store for apps that offer sign-up. */}

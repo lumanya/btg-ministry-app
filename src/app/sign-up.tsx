@@ -82,7 +82,7 @@ export default function SignUp() {
         />
       </View>
       <Text style={{ fontFamily: Fonts.sans, fontSize: 13, lineHeight: 19, color: c.textMuted }}>
-        {t('We’ll email you a code to confirm your address. Your details are used only for your BTG Ministry account.')}
+        {t('We’ll email you a code to confirm your address. Your details are used only for your Ascende account.')}
       </Text>
     </AuthScreen>
   );
