@@ -1,0 +1,24 @@
+# Builds the Android production app and sends it straight to Google Play
+# (production track; Google reviews it, then it goes live).
+# Trigger: add the label "release-android" to a pull request on GitHub.
+name: Release Android to Google Play
+
+on:
+  pull_request_labeled:
+    labels: ['release-android']
+
+jobs:
+  build_android:
+    name: Build Android (production)
+    type: build
+    params:
+      platform: android
+      profile: production
+
+  submit_android:
+    name: Send to Google Play
+    needs: [build_android]
+    type: submit
+    params:
+      build_id: ${{ needs.build_android.outputs.build_id }}
+      profile: production
