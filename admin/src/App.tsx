@@ -206,7 +206,7 @@ function SignIn() {
         <button className="btn primary" type="submit" aria-busy={busy || undefined}>
           {busy ? 'Signing in…' : 'Sign in'}
         </button>
-        <p className="small muted">Use your BTG Ministry app account. Forgot your password? Reset it from the app’s sign-in screen.</p>
+        <p className="small muted">Use your Ascende app account. Forgot your password? Reset it from the app’s sign-in screen.</p>
       </form>
     </div>
   );
