@@ -114,10 +114,12 @@ export default function Today() {
   return (
     <Screen gap={36} refreshing={refreshing || content.refreshing} onRefresh={refreshAll}>
       <View style={styles.topBar}>
-        <View style={styles.brand} accessibilityRole="header" accessibilityLabel="BTG Ministry">
+        <View style={styles.brand} accessibilityRole="header" accessibilityLabel="Ascende, BTG Ministry">
           <Eagle height={34} />
-          <Text style={styles.brandText}>BTG</Text>
-          <Text style={styles.brandSmall}>MINISTRY</Text>
+          <View>
+            <Text style={styles.brandText}>Ascende</Text>
+            <Text style={styles.brandSmall}>BTG MINISTRY</Text>
+          </View>
         </View>
         <View style={{ flexDirection: 'row', gap: 8 }}>
           <IconButton icon="bookmark" label={t('Saved')} onPress={() => router.push('/saved')} />
@@ -320,8 +322,8 @@ const createStyles = (c: Palette) =>
   StyleSheet.create({
     topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     brand: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-    brandText: { fontFamily: Fonts.display, fontSize: 26, letterSpacing: 1.5, color: c.text },
-    brandSmall: { fontFamily: Fonts.sansSemiBold, fontSize: 10, letterSpacing: 2.8, color: c.textMuted, marginTop: 4 },
+    brandText: { fontFamily: Fonts.display, fontSize: 26, lineHeight: 28, letterSpacing: 0.5, color: c.text },
+    brandSmall: { fontFamily: Fonts.sansSemiBold, fontSize: 9, letterSpacing: 2.4, color: c.textMuted },
     avatar: { width: 44, height: 44, borderRadius: 22, backgroundColor: c.brown, alignItems: 'center', justifyContent: 'center' },
     avatarText: { fontFamily: Fonts.display, fontSize: 22, color: c.cream },
     date: { fontFamily: Fonts.sansBold, fontSize: 11, letterSpacing: 1.8, textTransform: 'uppercase', color: GOLD },

@@ -1,0 +1,16 @@
+# Publishes an over-the-air update to installed apps (channel "production").
+# Only for JavaScript/content changes; native changes need a new build
+# (see release-android.yml).
+# Trigger: add the label "ota-update" to a pull request on GitHub.
+name: Over-the-air update (production)
+
+on:
+  pull_request_labeled:
+    labels: ['ota-update']
+
+jobs:
+  publish_update:
+    name: Publish update to production
+    type: update
+    params:
+      channel: production

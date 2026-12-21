@@ -434,7 +434,7 @@ const sw: Record<string, string> = {
   "{label}, streaming now": "{label}, mubashara sasa",
   "Enter your account email and we’ll send you a code.": "Weka barua pepe ya akaunti yako nasi tutakutumia msimbo.",
   "Sign in to keep your reading streak, saved sermons and prayer requests on every phone.": "Ingia ili mfululizo wako wa kusoma, mahubiri uliyohifadhi na maombi yako yawe kwenye kila simu.",
-  "Join BTG Ministry to keep your streak, saved sermons and prayer requests with you on every phone.": "Jiunge na BTG Ministry ili mfululizo wako, mahubiri uliyohifadhi na maombi yako yawe nawe kwenye kila simu.",
+  "Create your Ascende account to keep your streak, saved sermons and prayer requests with you on every phone.": "Fungua akaunti yako ya Ascende ili mfululizo wako, mahubiri uliyohifadhi na maombi yako yawe nawe kwenye kila simu.",
   // Downloads
   "Downloads": "Vilivyopakuliwa",
   "1 episode": "Kipindi 1",

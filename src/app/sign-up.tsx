@@ -38,7 +38,7 @@ export default function SignUp() {
   };
 
   return (
-    <AuthScreen title={t('Create your account.')} subtitle={t('Join BTG Ministry to keep your streak, saved sermons and prayer requests with you on every phone.')}>
+    <AuthScreen title={t('Create your account.')} subtitle={t('Create your Ascende account to keep your streak, saved sermons and prayer requests with you on every phone.')}>
       {!auth.configured ? <FormMessage tone="info">{t('Accounts aren’t switched on in this version yet. You can still use everything as a guest.')}</FormMessage> : null}
       {errors.form ? <FormMessage>{errors.form}</FormMessage> : null}
       <View style={{ gap: 18 }}>
