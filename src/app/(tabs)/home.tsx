@@ -114,12 +114,9 @@ export default function Today() {
   return (
     <Screen gap={36} refreshing={refreshing || content.refreshing} onRefresh={refreshAll}>
       <View style={styles.topBar}>
-        <View style={styles.brand} accessibilityRole="header" accessibilityLabel="Ascende Illuminate, BTG Ministry">
+        <View style={styles.brand} accessibilityRole="header" accessibilityLabel="Ascende Illuminate">
           <Eagle height={34} />
-          <View>
-            <Text style={styles.brandText}>Ascende Illuminate</Text>
-            <Text style={styles.brandSmall}>BTG MINISTRY</Text>
-          </View>
+          <Text style={styles.brandText}>Ascende Illuminate</Text>
         </View>
         <View style={{ flexDirection: 'row', gap: 8 }}>
           <IconButton icon="bookmark" label={t('Saved')} onPress={() => router.push('/saved')} />
@@ -323,7 +320,6 @@ const createStyles = (c: Palette) =>
     topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     brand: { flexDirection: 'row', alignItems: 'center', gap: 8 },
     brandText: { fontFamily: Fonts.display, fontSize: 22, lineHeight: 25, letterSpacing: 0.3, color: c.text },
-    brandSmall: { fontFamily: Fonts.sansSemiBold, fontSize: 9, letterSpacing: 2.4, color: c.textMuted },
     avatar: { width: 44, height: 44, borderRadius: 22, backgroundColor: c.brown, alignItems: 'center', justifyContent: 'center' },
     avatarText: { fontFamily: Fonts.display, fontSize: 22, color: c.cream },
     date: { fontFamily: Fonts.sansBold, fontSize: 11, letterSpacing: 1.8, textTransform: 'uppercase', color: GOLD },
