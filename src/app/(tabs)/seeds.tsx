@@ -66,7 +66,14 @@ export default function SeedsScreen() {
     setActiveId(start);
   }
   const found = activeId ? clips.findIndex((c) => c.id === activeId) : -1;
-  const active = found >= 0 ? found : 0;
+  // If the seed on screen drops out of a fresh list, stay at the same place
+  // rather than jumping back to the top.
+  const [lastIndex, setLastIndex] = useState(0);
+  if (found >= 0 && found !== lastIndex) setLastIndex(found);
+  const active = found >= 0 ? found : Math.min(lastIndex, Math.max(0, clips.length - 1));
+  // Pin the first seed shown by its id, so new posts arriving with fresh links
+  // don't swap the video under someone who has just opened Seeds.
+  if (!activeId && clips[active]) setActiveId(clips[active].id);
   const [focused, setFocused] = useState(true);
   const [muted, setMuted] = useState(false);
   // The seed on screen gets the connection to itself until it starts playing;
@@ -276,7 +283,10 @@ function SeedPage({
     applyBuffer(player, 20);
   }, [active, player]);
   useEventListener(player, 'playToEnd', () => {
-    if (clip.sermon) update({ ended: true });
+    // Only a real ending: a video that failed or never really played can
+    // report "ended" straight away, which used to skip to the next seed.
+    const length = player.duration || 0;
+    if (clip.sermon && length > 2 && player.currentTime >= length - 1.5) update({ ended: true });
   });
 
   const playing = active && !view.paused && !view.ended;
