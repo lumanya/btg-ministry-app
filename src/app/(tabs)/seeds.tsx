@@ -15,7 +15,7 @@ import { Pop } from '@/components/motion';
 import { Tap } from '@/components/ui';
 import { Fonts } from '@/constants/theme';
 import { compact, t } from '@/i18n';
-import { Clip, clock, seedTitle } from '@/lib/clips';
+import { Clip, clock, seedTitle, videoLinkExpired } from '@/lib/clips';
 import { tap } from '@/lib/haptics';
 import { formatDay } from '@/lib/video';
 import { useClips } from '@/state/clips';
@@ -69,6 +69,10 @@ export default function SeedsScreen() {
   const active = found >= 0 ? found : 0;
   const [focused, setFocused] = useState(true);
   const [muted, setMuted] = useState(false);
+  // The seed on screen gets the connection to itself until it starts playing;
+  // only then do the seeds above and below begin loading.
+  const [startedId, setStartedId] = useState<string | null>(null);
+  const activeStarted = startedId === clips[active]?.id;
   const seen = useRef(new Set<string>());
   const [nudge, setNudge] = useState<'hidden' | 'shown' | 'done'>('hidden');
   const onWatched = useCallback((id: string) => {
@@ -136,7 +140,8 @@ export default function SeedsScreen() {
               topInset={insets.top}
               active={focused && index === active}
               activeKey={`${index}:${active}:${focused}`}
-              load={index === active || (!saving && Math.abs(index - active) === 1)}
+              load={index === active || (!saving && activeStarted && Math.abs(index - active) === 1)}
+              onStarted={setStartedId}
               muted={muted}
               onWatched={onWatched}
               onNext={index < clips.length - 1 ? () => goTo(index + 1) : undefined}
@@ -215,6 +220,7 @@ function SeedPage({
   load,
   muted,
   onWatched,
+  onStarted,
   onNext,
 }: {
   clip: Clip;
@@ -227,6 +233,7 @@ function SeedPage({
   load: boolean;
   muted: boolean;
   onWatched: (id: string) => void;
+  onStarted: (id: string) => void;
   onNext?: () => void;
 }) {
   const router = useRouter();
@@ -238,14 +245,36 @@ function SeedPage({
   const view = local.key === activeKey ? local : { key: activeKey, paused: false, ended: false, more: false };
   const update = (patch: Partial<typeof view>) => setLocal({ ...view, ...patch });
 
-  const player = useVideoPlayer(load && clip.videoUrl ? { uri: clip.videoUrl } : null, (p) => {
+  const clipsState = useClips();
+  // A link from the phone's saved list may have expired: ask for fresh ones
+  // instead of waiting on a video that will never arrive.
+  const expired = videoLinkExpired(clip.videoUrl);
+  const url = load && clip.videoUrl && !expired ? clip.videoUrl : null;
+  const player = useVideoPlayer(url ? { uri: url, useCaching: true } : null, (p) => {
     // Seeds that lead to a sermon stop at the end and offer it; others loop.
     p.loop = !clip.sermon;
     p.muted = muted;
     p.timeUpdateEventInterval = 0.25;
+    // Start after about a second of video instead of waiting for a bigger buffer;
+    // a seed not on screen only fetches its first few seconds.
+    applyBuffer(p, active ? 20 : 4);
   });
   const { currentTime } = useEvent(player, 'timeUpdate', { currentTime: 0, currentLiveTimestamp: null, currentOffsetFromLive: null, bufferedPosition: 0 });
   const { status } = useEvent(player, 'statusChange', { status: player.status });
+  const { refresh: refreshClips } = clipsState;
+  const asked = useRef(false);
+  useEffect(() => {
+    // Expired link, or the video failed (often the same thing): fetch fresh links once.
+    if (!active || asked.current) return;
+    if ((load && expired) || status === 'error') {
+      asked.current = true;
+      refreshClips(true);
+    }
+  }, [active, load, expired, status, refreshClips]);
+  useEffect(() => {
+    if (!active) return;
+    applyBuffer(player, 20);
+  }, [active, player]);
   useEventListener(player, 'playToEnd', () => {
     if (clip.sermon) update({ ended: true });
   });
@@ -273,6 +302,9 @@ function SeedPage({
   const duration = player.duration || 0;
   const progress = duration > 0 ? Math.min(1, currentTime / duration) : 0;
   const started = status === 'readyToPlay' && currentTime > 0.05;
+  useEffect(() => {
+    if (active && started) onStarted(clip.id);
+  }, [active, started, clip.id, onStarted]);
   const sermon = clip.sermon ? findVideo(clip.sermon.youtubeId) : undefined;
   const sermonTitle = clip.sermon ? (sermon?.title ?? seedTitle(clip.title)) : null;
   const liked = !!stat?.liked;
@@ -317,7 +349,7 @@ function SeedPage({
             <Icon name="play" size={34} color={WHITE} filled />
           </View>
         ) : null}
-        {active && load && status === 'loading' ? <ActivityIndicator color={WHITE} style={styles.spinner} /> : null}
+        {active && load && (status === 'loading' || (!url && !!clip.videoUrl) || (status === 'readyToPlay' && !started && !view.paused)) ? <ActivityIndicator color={WHITE} style={styles.spinner} /> : null}
       </Pressable>
 
       {/* Darkens the lower part so the words stay readable over any video. */}
@@ -535,6 +567,11 @@ function captionBeyondTitle(caption: string | null, title: string) {
 /** The player is a native object; its settings are changed in place. */
 function applyMuted(player: VideoPlayer, muted: boolean) {
   player.muted = muted;
+}
+
+/** Start after about a second of video; buffer `ahead` seconds beyond that. */
+function applyBuffer(player: VideoPlayer, ahead: number) {
+  player.bufferOptions = { minBufferForPlayback: 1, preferredForwardBufferDuration: ahead };
 }
 
 function RailButton({ icon, label, text, onPress, on = false, filled = false }: { icon: IconName; label: string; text: string; onPress: () => void; on?: boolean; filled?: boolean }) {

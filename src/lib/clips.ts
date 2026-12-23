@@ -41,3 +41,17 @@ export function calmCaps(text: string) {
   const lower = text.toLowerCase().replace(/\p{L}+/gu, (w) => PROPER_MAP.get(w) ?? w);
   return lower.replace(/(^|[.!?]\s+|\n\s*)(\P{L}*)(\p{L})/gu, (_, start: string, lead: string, first: string) => start + lead + first.toUpperCase());
 }
+
+/**
+ * Instagram video links are signed and stop working at the time in their `oe`
+ * parameter (hex seconds). True when that time has passed, or will within
+ * `marginMs`, so the app fetches fresh links instead of playing a dead one.
+ * Links without `oe` are treated as fine.
+ */
+export function videoLinkExpired(url: string | null | undefined, now = Date.now(), marginMs = 5 * 60 * 1000) {
+  if (!url) return false;
+  const m = /[?&]oe=([0-9a-fA-F]+)/.exec(url);
+  if (!m) return false;
+  const at = parseInt(m[1], 16) * 1000;
+  return Number.isFinite(at) && at - marginMs <= now;
+}
