@@ -64,7 +64,7 @@ export default function Staff({ role }: { role: StaffRole }) {
         {isAdmin ? (
           <form className="card stack" onSubmit={add} noValidate>
             <h3>Add someone</h3>
-            <p className="small muted">They need an account first: ask them to sign up in the Ascende app with this email.</p>
+            <p className="small muted">They need an account first: ask them to sign up in the Ascende Illuminate app with this email.</p>
             <div className="row wrap" style={{ alignItems: 'flex-start' }}>
               <div className="grow" style={{ minWidth: 240 }}>
                 <Field label="Email" error={error}>

@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Ascende",
+    "name": "Ascende Illuminate",
     "slug": "btg-ministry-app",
     "version": "1.1.0",
     "runtimeVersion": {
@@ -128,7 +128,7 @@
       "typedRoutes": true,
       "reactCompiler": true
     },
-    "description": "Ascende: daily devotionals, sermons, livestreams and podcast teachings from BTG Ministry (Building the Temple of God) with Iman Mwakanyamale, in English and Kiswahili.",
+    "description": "Ascende Illuminate: daily devotionals, sermons, livestreams and podcast teachings from BTG Ministry (Building the Temple of God) with Iman Mwakanyamale, in English and Kiswahili.",
     "locales": {
       "sw": "./locales/sw.json",
       "en": "./locales/en.json"

@@ -305,8 +305,8 @@ const sw: Record<string, string> = {
   'Create account': 'Fungua akaunti',
   'Creating your account…': 'Inafungua akaunti yako…',
   'I already have an account': 'Tayari nina akaunti',
-  'We’ll email you a code to confirm your address. Your details are used only for your Ascende account.':
-    'Tutakutumia msimbo kwa barua pepe kuthibitisha anwani yako. Taarifa zako zinatumika kwa akaunti yako ya Ascende pekee.',
+  'We’ll email you a code to confirm your address. Your details are used only for your Ascende Illuminate account.':
+    'Tutakutumia msimbo kwa barua pepe kuthibitisha anwani yako. Taarifa zako zinatumika kwa akaunti yako ya Ascende Illuminate pekee.',
   'Check your email.': 'Angalia barua pepe yako.',
   'We sent a 6-digit code to {email}. Enter it below to confirm your account.':
     'Tumetuma msimbo wa tarakimu 6 kwa {email}. Uweke hapa chini kuthibitisha akaunti yako.',
@@ -378,14 +378,14 @@ const sw: Record<string, string> = {
   'The day before and when it’s about to start': 'Siku moja kabla na linapokaribia kuanza',
   Announcements: 'Matangazo',
   'News from the ministry': 'Habari kutoka kwa huduma',
-  'Notifications are available in the Ascende phone app.': 'Arifa zinapatikana kwenye programu ya simu ya Ascende.',
+  'Notifications are available in the Ascende Illuminate phone app.': 'Arifa zinapatikana kwenye programu ya simu ya Ascende Illuminate.',
   'Notifications need a real phone, not a simulator.': 'Arifa zinahitaji simu halisi, si kiigaji.',
-  'Notifications work in the installed Ascende app, not in Expo Go.': 'Arifa zinafanya kazi kwenye programu ya Ascende iliyosakinishwa, si kwenye Expo Go.',
+  'Notifications work in the installed Ascende Illuminate app, not in Expo Go.': 'Arifa zinafanya kazi kwenye programu ya Ascende Illuminate iliyosakinishwa, si kwenye Expo Go.',
   'Notifications switch on once the app is built for the app stores.': 'Arifa zitawashwa programu itakapojengwa kwa ajili ya maduka ya programu.',
-  'Notifications are turned off for Ascende. Turn them on in your phone’s Settings, then try again.':
-    'Arifa za Ascende zimezimwa. Ziwashe kwenye Mipangilio ya simu yako, kisha ujaribu tena.',
-  'Notifications are turned off for Ascende. Turn them on in your phone’s Settings.':
-    'Arifa za Ascende zimezimwa. Ziwashe kwenye Mipangilio ya simu yako.',
+  'Notifications are turned off for Ascende Illuminate. Turn them on in your phone’s Settings, then try again.':
+    'Arifa za Ascende Illuminate zimezimwa. Ziwashe kwenye Mipangilio ya simu yako, kisha ujaribu tena.',
+  'Notifications are turned off for Ascende Illuminate. Turn them on in your phone’s Settings.':
+    'Arifa za Ascende Illuminate zimezimwa. Ziwashe kwenye Mipangilio ya simu yako.',
   'Couldn’t turn on notifications. Check your connection and try again.': 'Imeshindikana kuwasha arifa. Angalia muunganisho wako ujaribu tena.',
   'Data saver': 'Kuokoa data',
   'Use less mobile data': 'Tumia data kidogo',
@@ -401,7 +401,7 @@ const sw: Record<string, string> = {
   '{n}-day reading streak · best {best}': 'Mfululizo wa siku {n} · rekodi {best}',
   About: 'Kuhusu',
   'Give to the ministry': 'Toa kwa huduma',
-  'Ascende · version {version}': 'Ascende · toleo {version}',
+  'Ascende Illuminate · version {version}': 'Ascende Illuminate · toleo {version}',
   'Delete account': 'Futa akaunti',
   'Delete my account': 'Futa akaunti yangu',
   'Delete your account?': 'Ufute akaunti yako?',
@@ -434,7 +434,7 @@ const sw: Record<string, string> = {
   "{label}, streaming now": "{label}, mubashara sasa",
   "Enter your account email and we’ll send you a code.": "Weka barua pepe ya akaunti yako nasi tutakutumia msimbo.",
   "Sign in to keep your reading streak, saved sermons and prayer requests on every phone.": "Ingia ili mfululizo wako wa kusoma, mahubiri uliyohifadhi na maombi yako yawe kwenye kila simu.",
-  "Create your Ascende account to keep your streak, saved sermons and prayer requests with you on every phone.": "Fungua akaunti yako ya Ascende ili mfululizo wako, mahubiri uliyohifadhi na maombi yako yawe nawe kwenye kila simu.",
+  "Create your Ascende Illuminate account to keep your streak, saved sermons and prayer requests with you on every phone.": "Fungua akaunti yako ya Ascende Illuminate ili mfululizo wako, mahubiri uliyohifadhi na maombi yako yawe nawe kwenye kila simu.",
   // Downloads
   "Downloads": "Vilivyopakuliwa",
   "1 episode": "Kipindi 1",

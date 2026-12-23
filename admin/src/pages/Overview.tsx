@@ -108,7 +108,7 @@ export default function Overview() {
       <PageHead
         eyebrow={formatDay(today)}
         title={`${greeting}.`}
-        intro="Here’s what’s happening in the Ascende app."
+        intro="Here’s what’s happening in the Ascende Illuminate app."
         actions={
           <a className="btn primary" href={`#/devotionals/new?date=${stats.next_scheduled_on ? addDays(stats.next_scheduled_on, 1) : tomorrow}`}>
             Write a devotional

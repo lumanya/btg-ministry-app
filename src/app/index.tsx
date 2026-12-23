@@ -64,8 +64,8 @@ export default function Welcome() {
       <View style={styles.middle}>
         <Animated.View entering={FadeIn.duration(600)}>
           <EagleMark height={136} color={GOLD} label={t('The BTG Ministry eagle')} />
-          <View style={styles.wordmark} accessibilityRole="header" accessibilityLabel="Ascende, BTG Ministry">
-            <Text style={styles.wordmarkName}>Ascende</Text>
+          <View style={styles.wordmark} accessibilityRole="header" accessibilityLabel="Ascende Illuminate, BTG Ministry">
+            <Text style={styles.wordmarkName}>Ascende Illuminate</Text>
             <Text style={styles.wordmarkBy}>BTG MINISTRY</Text>
           </View>
         </Animated.View>
@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
   languageText: { fontFamily: Fonts.sansSemiBold, fontSize: 13, color: SOFT },
   middle: { flex: 1, justifyContent: 'center', gap: 30 },
   wordmark: { marginTop: 18, gap: 2 },
-  wordmarkName: { fontFamily: Fonts.displayMedium, fontSize: 34, lineHeight: 38, color: WHITE },
+  wordmarkName: { fontFamily: Fonts.displayMedium, fontSize: 32, lineHeight: 36, color: WHITE },
   wordmarkBy: { fontFamily: Fonts.sansSemiBold, fontSize: 10, letterSpacing: 2.6, color: SOFT },
   headline: { fontFamily: Fonts.displayMedium, fontSize: 48, lineHeight: 50, color: WHITE },
   headlineEm: { fontFamily: Fonts.displayItalic, color: GOLD },

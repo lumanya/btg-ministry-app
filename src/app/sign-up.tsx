@@ -38,7 +38,7 @@ export default function SignUp() {
   };
 
   return (
-    <AuthScreen title={t('Create your account.')} subtitle={t('Create your Ascende account to keep your streak, saved sermons and prayer requests with you on every phone.')}>
+    <AuthScreen title={t('Create your account.')} subtitle={t('Create your Ascende Illuminate account to keep your streak, saved sermons and prayer requests with you on every phone.')}>
       {!auth.configured ? <FormMessage tone="info">{t('Accounts aren’t switched on in this version yet. You can still use everything as a guest.')}</FormMessage> : null}
       {errors.form ? <FormMessage>{errors.form}</FormMessage> : null}
       <View style={{ gap: 18 }}>
@@ -82,7 +82,7 @@ export default function SignUp() {
         />
       </View>
       <Text style={{ fontFamily: Fonts.sans, fontSize: 13, lineHeight: 19, color: c.textMuted }}>
-        {t('We’ll email you a code to confirm your address. Your details are used only for your Ascende account.')}
+        {t('We’ll email you a code to confirm your address. Your details are used only for your Ascende Illuminate account.')}
       </Text>
     </AuthScreen>
   );

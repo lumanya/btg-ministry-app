@@ -1,8 +1,8 @@
-# Google Play store listing — Ascende (BTG Ministry)
+# Google Play store listing — Ascende Illuminate (BTG Ministry)
 
 ## English (en-US, default)
 
-**App name** (≤30): Ascende: BTG Ministry
+**App name** (≤30): Ascende Illuminate
 
 **Short description** (≤80):
 Daily devotionals, sermons, one-minute Seeds, podcast and prayer in one place
@@ -11,7 +11,7 @@ Daily devotionals, sermons, one-minute Seeds, podcast and prayer in one place
 
 BTG Ministry — Building the Temple of God. Revealing Christ. Awakening the spirit of man.
 
-Ascende is the official app of BTG Ministry with Iman Mwakanyamale. It brings the teaching of the Word into your everyday rhythm, in English and Kiswahili.
+Ascende Illuminate is the official app of BTG Ministry with Iman Mwakanyamale. It brings the teaching of the Word into your everyday rhythm, in English and Kiswahili.
 
 TODAY
 • A daily rhythm: read the Word, a short devotional and a minute of prayer
@@ -44,7 +44,7 @@ Tafakari za kila siku, mahubiri, Mbegu za dakika moja, podikasti na maombi
 
 BTG Ministry — Building the Temple of God. Kumfunua Kristo. Kuamsha roho ya mwanadamu.
 
-Ascende ni programu rasmi ya BTG Ministry pamoja na Iman Mwakanyamale. Inaleta mafundisho ya Neno katika maisha yako ya kila siku, kwa Kiingereza na Kiswahili.
+Ascende Illuminate ni programu rasmi ya BTG Ministry pamoja na Iman Mwakanyamale. Inaleta mafundisho ya Neno katika maisha yako ya kila siku, kwa Kiingereza na Kiswahili.
 
 LEO
 • Mpangilio wa kila siku: soma Neno, tafakari fupi na dakika moja ya maombi

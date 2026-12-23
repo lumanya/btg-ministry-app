@@ -23,7 +23,7 @@ writeFileSync(
   join(site, 'manifest.webmanifest'),
   JSON.stringify(
     {
-      name: 'Ascende',
+      name: 'Ascende Illuminate',
       short_name: 'Ascende',
       start_url: '/home',
       scope: '/',
@@ -50,7 +50,7 @@ const head = [
   '<link rel="manifest" href="/manifest.webmanifest">',
   '<meta name="apple-mobile-web-app-capable" content="yes">',
   '<meta name="mobile-web-app-capable" content="yes">',
-  '<meta name="apple-mobile-web-app-title" content="Ascende">',
+  '<meta name="apple-mobile-web-app-title" content="Ascende Illuminate">',
   '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">',
   `<meta name="theme-color" content="${INK}">`,
   // Ink behind the app while it starts, instead of a white flash.
