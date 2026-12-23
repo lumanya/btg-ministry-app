@@ -280,10 +280,12 @@ function SeedPage({
   });
 
   const playing = active && !view.paused && !view.ended;
+  // Applied again once the video has loaded: on the web a freshly loaded video
+  // starts by itself, so a seed above or below would play with sound.
   useEffect(() => {
     if (playing) player.play();
     else player.pause();
-  }, [playing, player]);
+  }, [playing, player, status]);
 
   useEffect(() => {
     applyMuted(player, muted);
